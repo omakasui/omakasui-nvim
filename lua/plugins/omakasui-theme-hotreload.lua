@@ -60,7 +60,8 @@ return {
 								-- lazy won't rerun setup() on a spec reload and keeps the old
 								-- resolved opts in the plugin's property cache, so fully reload it
 								-- to reapply setup() with the new theme's opts.
-								local theme_plugin = theme_plugin_name and require("lazy.core.config").plugins[theme_plugin_name]
+								local theme_plugin = theme_plugin_name
+									and require("lazy.core.config").plugins[theme_plugin_name]
 								if theme_plugin and theme_plugin._.loaded then
 									require("lazy.core.loader").reload(theme_plugin)
 								else
